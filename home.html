@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>the totaloffice - Home</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --to-maroon: #7a2e1d;
+            --to-ink: #1d1d1d;
+            --to-muted: #6b6b6b;
+            --to-light: #f4f4f3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: var(--to-ink);
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1360px;
+        }
+
+        .brand-serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.05)),
+                url("images/homehersection.png") center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: none;
+        }
+
+        /* ===== SWIPER ===== */
+        .swiper {
+            width: 100%;
+            max-width: none;
+            position: relative;
+        }
+
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: none;
+        }
+
+        .swiper-slide:nth-child(1) {
+            cursor: pointer;
+        }
+
+        .swiper-pagination-bullet {
+            background: #fff;
+            opacity: 0.5;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #fff;
+            opacity: 1;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #fff;
+        }
+
+        .hero-nav {
+            padding: 18px 48px;
+            background: transparent;
+        }
+
+        .navbar-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: transparent;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar-wrapper.is-fixed {
+            position: fixed;
+            background: #8A3C22;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.18);
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .hero-nav .nav-link {
+            color: #fff;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 26px;
+            letter-spacing: 0px;
+            padding: 6px 16px;
+            transition: opacity 0.2s ease;
+        }
+
+        .hero-nav .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        .hero-nav .nav-link.active {
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        .btn-book {
+            background: #6D7182A1;
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            padding: 10px 22px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 26px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-book:hover {
+            background: #5b5f6e;
+            color: #fff;
+        }
+
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* ===== SEARCH SECTION ===== */
+        .search-section {
+            padding: 90px 0;
+        }
+
+        .search-img {
+            width: 100%;
+            border-radius: 18px;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+
+        .search-section h2 {
+            font-family: "Montserrat", sans-serif;
+            font-weight: 500;
+            font-size: 40px;
+            line-height: 158%;
+            letter-spacing: 0;
+        }
+
+        .search-section p {
+            color: var(--to-muted);
+            font-family: "Montserrat", sans-serif;
+            font-weight: 400;
+            font-size: 22px;
+            line-height: 158%;
+            letter-spacing: 0;
+        }
+
+        .search-box {
+            position: relative;
+            background: #D9D9D963;
+            border-radius: 14px;
+            padding: 22px;
+            width: 100%;
+            max-width: 660px;
+            height: 225px;
+        }
+
+        .search-box textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            resize: none;
+            outline: none;
+            font-size: 1rem;
+            color: var(--to-ink);
+            min-height: 100px;
+        }
+
+        .search-box textarea::placeholder {
+            color: #9a9a9a;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #111;
+            color: #fff;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.08);
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+         padding: 70px 0 50px;
+    max-width: 1300px;
+    margin: auto;
+        }
+
+        .site-footer a {
+            color: #444;
+            font-size: 0.92rem;
+            display: block;
+            margin-bottom: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .site-footer a:hover {
+            color: var(--to-maroon);
+        }
+
+        .footer-logo {
+            text-align: right;
+        }
+
+        .footer-logo img {
+            height: 52px;
+            width: auto;
+        }
+
+        .footer-social {
+            text-align: right;
+            margin-top: 14px;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 4px;
+            color: #333;
+            margin-left: 8px;
+        }
+
+        .footer-social a:hover {
+            color: var(--to-maroon);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991px) {
+            .hero-nav {
+                padding: 16px 22px;
+            }
+
+            /* Mobile dropdown menu gets a readable backdrop */
+            #mainNav {
+                background: rgba(0, 0, 0, 0.45);
+                border-radius: 10px;
+                padding: 10px 14px;
+                margin-top: 12px;
+            }
+
+            #mainNav .navbar-nav {
+                align-items: flex-start !important;
+            }
+
+            .nav-item.ms-lg-3 {
+                margin-top: 10px;
+            }
+
+            .search-section {
+                padding: 60px 14px;
+            }
+
+            .search-section h2 {
+                font-size: 2rem;
+                margin-top: 24px;
+            }
+
+            .search-section p {
+                font-size: 18px;
+            }
+
+            .footer-logo,
+            .footer-social {
+                text-align: left;
+                margin-top: 24px;
+            }
+
+            .footer-social a {
+                margin-left: 0;
+                margin-right: 10px;
+            }
+
+            /* Override inline flex alignment on the footer logo column */
+            .site-footer .col-md-4 {
+                align-items: flex-start !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                min-height: 80vh;
+            }
+
+            .search-section h2 {
+                font-size: 1.7rem;
+            }
+
+            .search-section p {
+                font-size: 16px;
+            }
+
+            .search-box {
+                height: auto;
+                min-height: 180px;
+            }
+
+            .site-footer {
+                padding: 50px 14px 40px;
+            }
+
+            .site-footer .col-6 {
+                margin-bottom: 18px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .hero-nav {
+                padding: 14px 16px;
+            }
+
+            .logo-img {
+                height: 32px;
+            }
+
+            .search-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== SWIPER NAVIGATION & PROGRESS ===== */
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: #1d1d1d;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .swiper-button-prev {
+            left: 20px;
+        }
+
+        .swiper-button-next {
+            right: 20px;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1d1d1d;
+        }
+
+        .swiper-button-prev.swiper-button-hidden,
+        .swiper-button-next.swiper-button-hidden {
+            display: none !important;
+        }
+
+        .swiper-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 10;
+        }
+
+        .swiper-progress-bar {
+            height: 100%;
+            background: #8A3C22;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+    <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  .hero-section {
+    background: #8A3C22;
+    min-height: 777px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: none;
+  }
+  /* Left chair bg */
+  .bg-left {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Right wood panel bg */
+  .bg-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 200px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-right svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* Navbar on top */
+  .navbar-custom {
+    position: relative;
+    z-index: 10;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navbar-brand {
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: rgba(255,255,255,0.85); font-size: 14px; text-decoration: none; }
+  .nav-links a.active { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .book-btn {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  /* Content center */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    max-width: 615px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .hero-content h1 { 
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 158%;
+    letter-spacing: 0%;
+    margin-bottom: 28px; 
+  }
+  .hero-content p { 
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 158%;
+    letter-spacing: 0%;
+    color: rgba(255,255,255,0.92); 
+    margin-bottom: 18px; 
+  }
+  .left-image {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 659;
+height: 656;
+
+
+    z-index: 5;
+  }
+  .right-image {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 250px;
+    height: auto;
+    z-index: 5;
+  }
+
+  /* ===== SLIDE 3: OUR PARTNERS ===== */
+  .partners-section {
+    background: #8A3C22;
+    min-height: 777px;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .partners-left {
+    width: 38%;
+    flex-shrink: 0;
+    height: 777px;
+    overflow: hidden;
+  }
+  .partners-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .partners-right {
+    flex: 1;
+    position: relative;
+    padding: 90px 64px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+  }
+  .partners-shapes {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    width: 280px;
+    height: 220px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .partners-shapes .shape {
+    position: absolute;
+    border-radius: 28px;
+  }
+  .partners-shapes .shape-1 {
+    width: 140px;
+    height: 140px;
+    background: #C9876B;
+    top: 0;
+    left: 50px;
+    transform: rotate(38deg);
+  }
+  .partners-shapes .shape-2 {
+    width: 120px;
+    height: 120px;
+    background: #D9A98F;
+    top: 90px;
+    left: 10px;
+    transform: rotate(22deg);
+  }
+  .partners-shapes .shape-3 {
+    width: 120px;
+    height: 120px;
+    background: #E2BBA6;
+    top: 95px;
+    left: 130px;
+    transform: rotate(-18deg);
+  }
+.partners-shapes .shape-img {
+    position: absolute;
+    top: -20px;
+    right: -80px;
+    width: 427px;
+    height: 287px;
+    transform: rotate(163deg);
+  }
+  .partners-heading {
+    position: relative;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 38px;
+    margin-bottom: 36px;
+  }
+  .partners-grid {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 137px;
+    flex-wrap: wrap;
+  }
+  .partners-col h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  .partners-col a,
+  .partners-col span {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 2.05;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+  }
+
+  @media (max-width: 991px) {
+    .hero-section {
+      min-height: auto;
+      height: auto;
+      padding: 20px;
+      flex-direction: column;
+    }
+    .left-image {
+      display: none;
+    }
+    .right-image {
+      display: none;
+    }
+    .hero-content {
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 100%;
+    }
+    .hero-content h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .hero-content p {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .partners-section {
+      flex-direction: column;
+      min-height: auto;
+      height: auto;
+    }
+    .inspired-section {
+      flex-direction: column;
+      min-height: auto;
+      height: auto;
+    }
+    .partners-left {
+      width: 100%;
+      height: 280px;
+    }
+    .partners-right {
+      padding: 50px 28px 40px;
+    }
+    .partners-shapes {
+      width: 180px;
+      height: 150px;
+      top: 10px;
+      right: 20px;
+    }
+    .partners-shapes .shape-1 { width: 90px; height: 90px; left: 30px; }
+    .partners-shapes .shape-2 { width: 80px; height: 80px; top: 60px; left: 5px; }
+    .partners-shapes .shape-3 { width: 80px; height: 80px; top: 65px; left: 85px; }
+    .partners-heading { font-size: 28px; margin-top: 60px; }
+    .partners-grid { gap: 32px; }
+  }
+
+  @media (max-width: 575px) {
+    .partners-left { height: 220px; display: none; }
+    .partners-grid { gap: 24px; }
+    .partners-col a, .partners-col span { font-size: 14px; line-height: 1.9; }
+  }
+
+  /* ===== SLIDE 4: GET INSPIRED ===== */
+  .inspired-section {
+    background: #8A3C22;
+    min-height: 777px;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .inspired-left {
+    width: 57%;
+    flex-shrink: 0;
+    height: 777px;
+    overflow: hidden;
+  }
+  .inspired-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .inspired-right {
+      flex: 1;
+    display: flex;
+    flex-direction: end;
+    justify-content: end;
+    padding: 60px 64px;
+    flex-direction: column;
+    color: #fff;
+  }
+  .inspired-right h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 38px;
+    margin-bottom: 22px;
+  }
+  .inspired-right p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    max-width: 380px;
+    margin-bottom: 26px;
+  }
+  .inspired-right .explore-link {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    width: fit-content;
+  }
+
+  @media (max-width: 991px) {
+    .inspired-section {
+      flex-direction: column;
+      min-height: auto;
+      height: auto;
+    }
+    .inspired-left {
+      width: 100%;
+      height: 320px;
+    }
+    .inspired-right {
+      padding: 50px 28px 60px;
+    }
+    .inspired-right h2 { font-size: 28px; }
+    .inspired-right p { max-width: 100%; font-size: 16px; }
+  }
+
+  @media (max-width: 575px) {
+    .inspired-left { height: 240px; }
+  }
+
+  /* ===== SCROLL-HIJACK PINNING ===== */
+  #swiperPinSpacer {
+    position: relative;
+    height: 100vh;
+  }
+
+  #swiperRoot.is-pinned {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+  }
+
+  #swiperRoot.is-released {
+    position: relative;
+  }
+</style>
+</head>
+
+<body>
+    <!-- ============ HERO (scroll-hijacked slider) ============ -->
+    <div id="swiperPinSpacer">
+    <div class="swiper mySwiper" id="swiperRoot">
+        <div class="navbar-wrapper">
+            <nav class="hero-nav navbar navbar-expand-lg">
+                <div class="container-fluid p-0" >
+                    <a class="navbar-brand p-0 m-0" href="#">
+                        <img class="logo-img" src="images/logo.svg" alt="the totaloffice" />
+                    </a>
+
+                    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                        <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0 gap-4">
+                            <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Initiatives</a></li>
+                            <li class="nav-item"><a class="nav-link " href="#" id="aboutLink">About</a></li>
+                            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                                <a class="btn btn-book" href="#">Book a visit/ call</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Hero Section with Navbar -->
+            <div class="swiper-slide">
+                <section class="hero"></section>
+            </div>
+
+            <!-- Slide 2: Hero Section with Content -->
+            <div class="swiper-slide">
+                <div class="hero-section">
+                    <!-- Left Image -->
+                    <img src="images/herosection-images/image 5.png" alt="Left Image" class="left-image" />
+
+                    <!-- Right Image -->
+                    <img src="images/herosection-images/image 27.png" alt="Right Image" class="right-image" />
+
+                    <!-- Content -->
+                    <div class="hero-content">
+                        <div>
+                            <h1>About Us</h1>
+                            <p>For over 28 years, The Total Office has been at the forefront of crafting dynamic and effective workplace and commercial solutions.</p>
+                            <p>Our longevity is not just a number, it represents decades of accumulated knowledge, refined expertise and a deep understanding of the evolving needs of a modern business.</p>
+                            <p>We understand that spaces are not static, but a dynamic ecosystem that requires constant adaptation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Our Partners -->
+            <div class="swiper-slide">
+                <div class="partners-section">
+                    <div class="partners-left">
+                        <img src="images/herosection-images/image 27 (1).png" alt="Furniture and lifestyle" />
+                        <img src="" alt="Partner image" />
+                    </div>
+                    <div class="partners-right">
+                        <div class="partners-shapes">
+                          <img src="images/herosection-images/image-removebg-preview-4 1.png" alt="Shape image" class="shape-img" />
+                        </div>
+
+                        <h2 class="partners-heading">Our Partners</h2>
+
+                        <div class="partners-grid">
+                            <div class="partners-col">
+                                <h4>Furniture</h4>
+                                <a href="#">Wilkhan</a>
+                                <a href="#">Viccarbe</a>
+                                <a href="#">Inclass</a>
+                                <a href="#">Quinti</a>
+                                <a href="#">Kendo</a>
+                                <a href="#">Teknion</a>
+                                <a href="#">Artifort</a>
+                                <a href="#">Ditre Italia</a>
+                            </div>
+                            <div class="partners-col">
+                                <span style="visibility:hidden; height:0; margin:0; line-height:0;">&nbsp;</span>
+                                <a href="#">Brunner</a>
+                                <a href="#">Arper</a>
+                                <a href="#">Pedrali</a>
+                                <a href="#">Norr 11</a>
+                                <a href="#">mdd</a>
+                                <a href="#">Patra</a>
+                                <a href="#">B&amp;T</a>
+                                <a href="#">True</a>
+                            </div>
+                            <div class="partners-col">
+                                <span style="visibility:hidden; height:0; margin:0; line-height:0;">&nbsp;</span>
+                                <a href="#">Andreu World</a>
+                                <a href="#">Artifort</a>
+                                <a href="#">Wendelbo</a>
+                                <a href="#">Humanscale</a>
+                            </div>
+                            <div class="partners-col">
+                                <h4>Acoustics &amp; More</h4>
+                                <a href="#">Impact Acoustics</a>
+                                <a href="#">Baux</a>
+                                <a href="#">Mute</a>
+                                <a href="#">Hush Office</a>
+                                <a href="#">molo</a>
+                                <a href="#">Framery</a>
+                                <a href="#">Style Green</a>
+                                <a href="#">Escreo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Get Inspired -->
+            <div class="swiper-slide">
+                <div class="inspired-section">
+                    <div class="inspired-left">
+                        <img src="images/herosection-images/image 29.png" alt="Mood board inspiration" />
+                    </div>
+                    <div class="inspired-right">
+                        <h2>Get Inspired</h2>
+                        <p>Get inspired by our mood boards; explore any color you like, discover new combinations, and see how different tones come together to shape a mood, style, or idea.</p>
+                        <a href="#" class="explore-link">Explore More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Swiper Navigation Controls (moved outside swiper-wrapper) -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+
+        <!-- Swiper Progress Bar (moved outside swiper-wrapper) -->
+        <div class="swiper-progress">
+            <div class="swiper-progress-bar" id="swiperProgressBar"></div>
+        </div>
+    </div>
+    </div>
+    <!-- ============ SEARCH SECTION ============ -->
+    <section class="search-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <img src="images/image 51.png" alt="Orange lounge chair" class="search-img" />
+                </div>
+                <div class="col-lg-7">
+                    <h2>Type it. Find it. Done.</h2>
+                    <p class="mt-3">
+                        We designed a new AI platform that lets you instantly find what you're
+                        looking for; whether it's a specific color, space, or product.
+                    </p>
+                    <p>
+                        Just enter a simple prompt, and we'll bring the most relevant results
+                        straight to you, making discovery faster, easier, and more intuitive.
+                        Try it out.
+                    </p>
+
+                    <div class="search-box mt-4">
+                        <textarea id="searchInput" placeholder="I'm Looking for....."></textarea>
+                        <button class="search-btn" id="searchBtn" aria-label="Search">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-2">
+                    <a href="#">Services</a>
+                    <a href="#">Initiatives</a>
+                    <a href="#">About</a>
+                    <a href="#">News Us</a>
+                    <a href="#">Sign Up</a>
+                    <a href="#">Sign In</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="#">All Products</a>
+                    <a href="#">Furniture</a>
+                    <a href="#">Acoustic Products</a>
+                    <a href="#">Writable surfaces</a>
+                    <a href="#">Fabrics</a>
+                    <a href="#">Greenwalls</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="#">Contact Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Book a Visit</a>
+                    <a href="#">Book a Call</a>
+                    <a href="#">Track Order</a>
+                </div>
+                <div class="col-12 col-md-4" style=" align-items: end; display: flex; flex-direction: column; justify-content: end; ">
+                    <div class="footer-logo">
+                        <img src="images/logo.svg" alt="the totaloffice" />
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Simple search interaction
+        document.addEventListener("DOMContentLoaded", function () {
+            const btn = document.getElementById("searchBtn");
+            const input = document.getElementById("searchInput");
+
+            function runSearch() {
+                const query = input.value.trim();
+                if (!query) {
+                    input.focus();
+                    return;
+                }
+                alert("Searching for: " + query);
+            }
+
+            btn.addEventListener("click", runSearch);
+
+            input.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    runSearch();
+                }
+            });
+
+            // Initialize Swiper
+            const swiper = new Swiper(".mySwiper", {
+                loop: false,
+                allowTouchMove: false,
+                speed: 600,
+                on: {
+                    slideChange: function() {
+                        updateSwiperProgress();
+                        updateButtonVisibility();
+                    }
+                }
+            });
+
+            const totalSlides = swiper.slides.length;
+            const swiperRoot = document.getElementById('swiperRoot');
+            const swiperSpacer = document.getElementById('swiperPinSpacer');
+            const navbarWrapper = document.querySelector('.navbar-wrapper');
+
+            // Manual navigation button handlers
+            document.querySelector('.swiper-button-next').addEventListener('click', function() {
+                if (swiper.activeIndex < totalSlides - 1) {
+                    swiper.slideNext();
+                }
+            });
+
+            document.querySelector('.swiper-button-prev').addEventListener('click', function() {
+                if (swiper.activeIndex > 0) {
+                    swiper.slidePrev();
+                }
+            });
+
+            // Update progress bar
+            function updateSwiperProgress() {
+                const progressBar = document.getElementById('swiperProgressBar');
+                const currentIndex = swiper.activeIndex % totalSlides;
+                const progress = ((currentIndex + 1) / totalSlides) * 100;
+                progressBar.style.width = progress + '%';
+            }
+
+            // Update button visibility (handles BOTH next and prev)
+            function updateButtonVisibility() {
+                const nextBtn = document.querySelector('.swiper-button-next');
+                const prevBtn = document.querySelector('.swiper-button-prev');
+                const currentIndex = swiper.activeIndex;
+
+                nextBtn.style.display = (currentIndex === totalSlides - 1) ? 'none' : 'flex';
+                prevBtn.style.display = (currentIndex === 0) ? 'none' : 'flex';
+            }
+
+            // Initialize progress and button visibility on load
+            updateSwiperProgress();
+            updateButtonVisibility();
+
+            // About link click event to go to slide 2
+            document.getElementById('aboutLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                pinSlider();
+                window.scrollTo(0, 0);
+                swiper.slideTo(1);
+                updateButtonVisibility();
+            });
+
+            // Click on first slide to go to slide 2
+            document.querySelector('.swiper-slide:nth-child(1)').addEventListener('click', function() {
+                swiper.slideTo(1);
+                updateButtonVisibility();
+            });
+
+            /* =========================================================
+               SCROLL-HIJACK: while inside the slider zone, mouse wheel
+               moves between slides instead of scrolling the page. Once
+               the last slide is reached, scrolling down releases the
+               page to scroll normally past the slider (and vice versa
+               when scrolling back up into the slider zone).
+               ========================================================= */
+            let isPinned = true;       // true while the slider intercepts scroll
+            let isAnimating = false;   // debounce while a slide transition runs
+
+            function pinSlider() {
+                isPinned = true;
+                swiperRoot.classList.add('is-pinned');
+                swiperRoot.classList.remove('is-released');
+                navbarWrapper.classList.remove('is-fixed');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function releaseScroll() {
+                isPinned = false;
+                swiperRoot.classList.remove('is-pinned');
+                swiperRoot.classList.add('is-released');
+                document.body.style.overflow = '';
+                navbarWrapper.classList.add('is-fixed');
+                // Nudge the page down by a few px so the next natural wheel
+                // tick continues scrolling the search section instead of
+                // landing exactly on the boundary.
+                window.scrollTo(0, swiperSpacer.offsetHeight + 2);
+            }
+
+            // Start pinned at the top of the page
+            pinSlider();
+
+            window.addEventListener('wheel', function (e) {
+                // --- Released state: normal page scrolling ---
+                if (!isPinned) {
+                    // Scrolling up and already back at the very top edge:
+                    // re-pin the slider and go to the last slide (slide 4)
+                    if (e.deltaY < 0 && window.scrollY <= swiperSpacer.offsetHeight) {
+                        e.preventDefault();
+                        pinSlider();
+                        if (!isAnimating) {
+                            isAnimating = true;
+                            swiper.slideTo(totalSlides - 1);
+                            setTimeout(() => { isAnimating = false; }, 650);
+                        }
+                    }
+                    return; // otherwise let the browser scroll normally
+                }
+
+                // --- Pinned state: hijack the wheel to drive the slider ---
+                e.preventDefault();
+                if (isAnimating) return;
+
+                if (e.deltaY > 0) {
+                    // Scrolling down
+                    if (swiper.activeIndex < totalSlides - 1) {
+                        isAnimating = true;
+                        swiper.slideNext();
+                        setTimeout(() => { isAnimating = false; }, 650);
+                    } else {
+                        // Already on last slide: hand off to normal page scroll
+                        releaseScroll();
+                    }
+                } else if (e.deltaY < 0) {
+                    // Scrolling up
+                    if (swiper.activeIndex > 0) {
+                        isAnimating = true;
+                        swiper.slidePrev();
+                        setTimeout(() => { isAnimating = false; }, 650);
+                    }
+                    // Already on first slide and pinned: nothing above, stay put
+                }
+            }, { passive: false });
+
+            // Touch support (basic swipe up/down while pinned)
+            let touchStartY = null;
+            window.addEventListener('touchstart', function (e) {
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            window.addEventListener('touchmove', function (e) {
+                if (!isPinned || touchStartY === null) return;
+                const deltaY = touchStartY - e.touches[0].clientY;
+                if (Math.abs(deltaY) < 40) return; // ignore tiny moves
+                e.preventDefault();
+                if (isAnimating) return;
+
+                if (deltaY > 0) {
+                    // swiping up -> next slide
+                    if (swiper.activeIndex < totalSlides - 1) {
+                        isAnimating = true;
+                        swiper.slideNext();
+                        setTimeout(() => { isAnimating = false; }, 650);
+                    } else {
+                        releaseScroll();
+                    }
+                } else {
+                    // swiping down -> previous slide
+                    if (swiper.activeIndex > 0) {
+                        isAnimating = true;
+                        swiper.slidePrev();
+                        setTimeout(() => { isAnimating = false; }, 650);
+                    }
+                }
+                touchStartY = e.touches[0].clientY;
+            }, { passive: false });
+
+            // Keep navbar fixed-state in sync if user manually scrolls (e.g. via scrollbar drag)
+            window.addEventListener('scroll', function () {
+                if (isPinned) return;
+                if (window.scrollY > 4) {
+                    navbarWrapper.classList.add('is-fixed');
+                } else {
+                    navbarWrapper.classList.remove('is-fixed');
+                }
+            }, { passive: true });
+        });
+    </script>
+</body>
+
+</html>
