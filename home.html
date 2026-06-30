@@ -35,6 +35,19 @@
             font-family: "Poppins", sans-serif;
             color: var(--to-ink);
             margin: 0;
+            /* clip (not hidden) so it doesn't break position: sticky on the timeline */
+            overflow-x: clip;
+        }
+
+        /* Hide scrollbars (Chrome, Safari, Opera) */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbars (Firefox / IE) */
+        html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
 
         .container {
@@ -112,9 +125,7 @@
 
         .navbar-wrapper.is-fixed {
             position: fixed;
-            background: #8A3C22;
-            box-shadow: 0 2px 14px rgba(0,0,0,0.18);
-        }
+       }
 
         .logo-img {
             height: 40px;
@@ -455,15 +466,22 @@
   .timeline-section.hero-section {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.05)),
         url("images/homehersection.png") center/cover no-repeat;
+    z-index: 1;
   }
-  
+
+  /* Allow the About chair image to spill over the hero slide and sit on top */
+  .timeline-section.about-section {
+    overflow: visible;
+    z-index: 5;
+  }
+
   .timeline-section.about-section .hero-section {
     background: #8A3C22;
     height: 100vh;
     display: flex;
     flex-direction: column;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     width: 100%;
     max-width: none;
   }
@@ -561,13 +579,14 @@
   }
   .left-image {
     position: absolute;
-    left: 0;
+    left: -300px;
     bottom: 0;
-    width: 659;
-height: 656;
-
-
-    z-index: 5;
+    width: auto;
+    height: 90vh;
+    max-height: 656px;
+    z-index: 20;
+    opacity: 0;
+    transition: left 0.1s ease-out, opacity 0.1s ease-out;
   }
   .right-image {
     position: absolute;
@@ -593,12 +612,17 @@ height: 656;
     flex-shrink: 0;
     height: 100vh;
     overflow: hidden;
+    position: relative;
   }
   .partners-left img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    position: absolute;
+    left: -300px;
+    opacity: 0;
+    transition: left 0.1s ease-out, opacity 0.1s ease-out;
   }
   .partners-right {
     flex: 1;
@@ -609,12 +633,12 @@ height: 656;
     justify-content: flex-end;
     color: #fff;
   }
-  .partners-shapes {
+ .partners-shapes {
     position: absolute;
-    top: 20px;
+    top: -41px;
     right: 40px;
-    width: 280px;
-    height: 220px;
+    width: 345px;
+    height: 346px;
     z-index: 1;
     pointer-events: none;
   }
@@ -647,12 +671,22 @@ height: 656;
     transform: rotate(-18deg);
   }
 .partners-shapes .shape-img {
-    position: absolute;
+       position: absolute;
     top: -20px;
     right: -80px;
-    width: 427px;
-    height: 287px;
+    width: 540px;
+    height: 307px;
     transform: rotate(163deg);
+    animation: floatUpDown 3s ease-in-out infinite;
+  }
+
+  @keyframes floatUpDown {
+    0%, 100% {
+      transform: rotate(163deg) translateY(0);
+    }
+    50% {
+      transform: rotate(163deg) translateY(-20px);
+    }
   }
   .partners-heading {
     position: relative;
@@ -754,6 +788,49 @@ height: 656;
     .partners-left { height: 220px; display: none; }
     .partners-grid { gap: 24px; }
     .partners-col a, .partners-col span { font-size: 14px; line-height: 1.9; }
+    
+    /* Mobile timeline responsiveness */
+    .timeline-container {
+      width: 100vw;
+      flex-direction: column;
+    }
+    .timeline-section {
+      width: 100vw;
+      height: auto;
+      min-height: 100vh;
+    }
+    .scroll-pin-track {
+      height: auto;
+      position: relative;
+    }
+    .home-scroll-wrapper {
+      height: auto;
+      overflow: visible;
+    }
+    .inspired-left {
+      width: 100%;
+      height: 300px;
+    }
+    .inspired-section {
+      flex-direction: column;
+    }
+    .inspired-right {
+      padding: 30px 20px;
+    }
+    .inspired-right h2 {
+      font-size: 24px;
+    }
+    .inspired-right p {
+      font-size: 16px;
+    }
+    .navigation-controls {
+      bottom: 20px;
+      right: 20px;
+    }
+    .nav-control-btn {
+      width: 40px;
+      height: 40px;
+    }
   }
 
   /* ===== SLIDE 4: GET INSPIRED ===== */
@@ -771,12 +848,17 @@ height: 656;
     flex-shrink: 0;
     height: 100vh;
     overflow: hidden;
+    position: relative;
   }
   .inspired-left img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    position: absolute;
+    left: -300px;
+    opacity: 0;
+    transition: left 0.1s ease-out, opacity 0.1s ease-out;
   }
   .inspired-right {
       flex: 1;
@@ -833,12 +915,11 @@ height: 656;
     .inspired-left { height: 240px; }
   }
 
-  /* ===== SCROLL-HIJACK PINNING ===== */
+  /* ===== NATIVE-SCROLL HORIZONTAL TIMELINE (same as About page) ===== */
   .home-scroll-wrapper {
     position: relative;
     width: 100%;
-    height: 100vh;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .navbar-wrapper {
@@ -849,19 +930,23 @@ height: 656;
     z-index: 1000;
   }
 
+  /* Tall track element; JS sets its height to create scroll length */
   .scroll-pin-track {
-    position: fixed;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
-    height: 100vh;
+    overflow: visible;
   }
 
+  /* Sticky container translated horizontally by JS as the page scrolls */
   .timeline-container {
     display: flex;
-    width: 400vw;
     height: 100vh;
-    transition: none;
+    width: max-content;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    will-change: transform;
   }
 
   .timeline-section {
@@ -870,19 +955,6 @@ height: 656;
     flex-shrink: 0;
     position: relative;
     overflow: hidden;
-  }
-
-  .scroll-pin-track.is-pinned {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 100;
-  }
-
-  .scroll-pin-track.is-released {
-    position: relative;
   }
 
   /* Navigation Controls */
@@ -983,11 +1055,10 @@ height: 656;
                 <section class="timeline-section about-section">
                     <div class="hero-section">
                         <!-- Left Image -->
-                        <img src="images/herosection-images/image 5.png" alt="Left Image" class="left-image" />
+                        <img src="images/herosection-images/chair.png" alt="Left Image" class="left-image" style="left: -150px; z-index: 20;" />
 
                         <!-- Right Image -->
-                        <img src="images/herosection-images/image 27.png" alt="Right Image" class="right-image" />
-
+                       
                         <!-- Content -->
                         <div class="hero-content">
                             <div>
@@ -1004,7 +1075,7 @@ height: 656;
                 <section class="timeline-section partners-section">
                     <div class="partners-section">
                         <div class="partners-left">
-                            <img src="images/herosection-images/image 27 (1).png" alt="Furniture and lifestyle" />
+                            <img src="images/herosection-images/tables.png" alt="Furniture and lifestyle" style="transform: rotate(180deg);" />
                         </div>
                         <div class="partners-right">
                             <div class="partners-shapes">
@@ -1063,7 +1134,7 @@ height: 656;
                 <section class="timeline-section inspired-section">
                     <div class="inspired-section">
                         <div class="inspired-left">
-                            <img src="images/herosection-images/image 29.png" alt="Mood board inspiration" />
+                            <img src="images/herosection-images/inspiration.png" alt="Mood board inspiration" />
                         </div>
                         <div class="inspired-right">
                             <h2>Get Inspired</h2>
@@ -1193,156 +1264,195 @@ height: 656;
                 }
             });
 
-            // Horizontal Scroll Timeline Logic
-            let scrollProgress = 0;
-            const totalSections = 4;
-            const timelineContainer = document.getElementById('timelineContainer');
+            /* ----------------------------------------------------
+               NATIVE-SCROLL VERTICAL-TO-HORIZONTAL TIMELINE
+               (same mechanism as the About page)
+               ---------------------------------------------------- */
+            const container = document.getElementById('timelineContainer');
             const scrollPinTrack = document.getElementById('scrollPinTrack');
-            const homeScrollWrapper = document.getElementById('homeScrollWrapper');
+            const btnLeft = document.getElementById('navBtnLeft');
+            const btnRight = document.getElementById('navBtnRight');
             const progressBarFill = document.getElementById('progressBarFill');
-            const navBtnLeft = document.getElementById('navBtnLeft');
-            const navBtnRight = document.getElementById('navBtnRight');
-            let isPinned = true;
-            let accumulatedScroll = 0;
+            const navWrapper = document.querySelector('.navbar-wrapper');
 
-            function updateTimeline() {
-                const translateX = -scrollProgress * 100;
-                timelineContainer.style.transform = `translateX(${translateX}vw)`;
-                
-                // Update progress bar
-                const progress = (scrollProgress / (totalSections - 1)) * 100;
-                progressBarFill.style.width = progress + '%';
-                
-                // Update button states
-                navBtnLeft.disabled = scrollProgress <= 0;
-                navBtnRight.disabled = scrollProgress >= totalSections - 1;
-            }
+            let maxTranslate = 0;
+            let targetX = 0;
+            let currentX = 0;
+            const easeFactor = 0.08;
 
-            function goToSlide(index) {
-                scrollProgress = Math.max(0, Math.min(index, totalSections - 1));
-                accumulatedScroll = scrollProgress * 100;
-                updateTimeline();
-            }
+            const isDesktopTimeline = () => window.innerWidth > 768;
 
-            function nextSlide() {
-                goToSlide(Math.floor(scrollProgress) + 1);
-            }
+            const clearDesktopTransforms = () => {
+                if (container) container.style.transform = 'none';
+                if (scrollPinTrack) scrollPinTrack.style.height = 'auto';
+            };
 
-            function prevSlide() {
-                goToSlide(Math.floor(scrollProgress) - 1);
-            }
-
-            // Navigation button handlers
-            navBtnLeft.addEventListener('click', prevSlide);
-            navBtnRight.addEventListener('click', nextSlide);
-
-            // About link click event
-            document.getElementById('aboutLink').addEventListener('click', function(e) {
-                e.preventDefault();
-                goToSlide(1);
-            });
-
-            // Scroll-hijacking logic
-            function pinSlider() {
-                isPinned = true;
-                scrollPinTrack.classList.add('is-pinned');
-                scrollPinTrack.classList.remove('is-released');
-                document.body.style.overflow = 'hidden';
-                accumulatedScroll = scrollProgress * 100;
-            }
-
-            function releaseScroll() {
-                isPinned = false;
-                scrollPinTrack.classList.remove('is-pinned');
-                scrollPinTrack.classList.add('is-released');
-                document.body.style.overflow = '';
-                // Scroll to search section
-                const searchSection = document.querySelector('.search-section');
-                if (searchSection) {
-                    searchSection.scrollIntoView({ behavior: 'smooth' });
+            const calculateSizes = () => {
+                if (isDesktopTimeline() && container && scrollPinTrack) {
+                    maxTranslate = Math.max(0, container.scrollWidth - window.innerWidth);
+                    scrollPinTrack.style.height = (maxTranslate + window.innerHeight) + 'px';
+                } else {
+                    maxTranslate = 0;
+                    clearDesktopTransforms();
                 }
-            }
+            };
 
-            // Start pinned
-            pinSlider();
-            updateTimeline();
-
-            // Wheel event for scroll-hijacking with smooth scroll-linked animation
-            window.addEventListener('wheel', function (e) {
-                if (!isPinned) {
-                    // Released state: check if scrolling back up to top
-                    if (e.deltaY < 0 && window.scrollY <= 100) {
-                        e.preventDefault();
-                        pinSlider();
-                        goToSlide(totalSections - 1);
-                    }
+            const readTargetFromScroll = () => {
+                if (!isDesktopTimeline() || !scrollPinTrack) {
+                    targetX = 0;
                     return;
                 }
+                const rect = scrollPinTrack.getBoundingClientRect();
+                const scrolledY = Math.max(0, -rect.top);
+                targetX = Math.max(0, Math.min(scrolledY, maxTranslate));
+            };
 
-                // Pinned state: hijack scroll and link to slide position
-                e.preventDefault();
-                
-                // Calculate scroll sensitivity
-                const scrollSensitivity =1;
-                accumulatedScroll += e.deltaY * scrollSensitivity;
-                
-                // Convert to progress (0 to totalSections - 1)
-                scrollProgress = Math.max(0, Math.min(accumulatedScroll / 100, totalSections - 1));
-                
-                updateTimeline();
-
-                // Check if we should release - only release if fully at last slide and still scrolling
-                if (scrollProgress >= totalSections - 0.95 && e.deltaY > 0) {
-                    releaseScroll();
+            const applyVisualTransforms = () => {
+                if (!isDesktopTimeline() || !container) return;
+                container.style.transform = `translateX(-${currentX}px)`;
+                if (maxTranslate > 0 && progressBarFill) {
+                    progressBarFill.style.width = `${(currentX / maxTranslate) * 100}%`;
                 }
-            }, { passive: false });
-
-            // Touch support
-            let touchStartX = null;
-            window.addEventListener('touchstart', function (e) {
-                touchStartX = e.touches[0].clientX;
-            }, { passive: true });
-
-            window.addEventListener('touchmove', function (e) {
-                if (!isPinned || touchStartX === null) return;
-                const deltaX = touchStartX - e.touches[0].clientX;
-                if (Math.abs(deltaX) < 50) return;
-                e.preventDefault();
-                if (isAnimating) return;
-
-                if (deltaX > 0) {
-                    // Swiping left -> next slide
-                    if (currentIndex < totalSections - 1) {
-                        nextSlide();
+                // Solid navbar background once scrolled past the first slide
+                if (navWrapper) {
+                    navWrapper.classList.toggle('is-fixed', currentX > window.innerWidth * 0.5);
+                }
+                
+                // Animate left image based on scroll position
+                const leftImage = document.querySelector('.left-image');
+                if (leftImage) {
+                    const slideWidth = window.innerWidth;
+                    const scrollProgress = currentX / slideWidth;
+                    // Image moves from -300px to -150px as scroll goes from 0 to 1 (slide 1 to slide 2)
+                    if (scrollProgress >= 0 && scrollProgress <= 1) {
+                        const imageProgress = Math.min(scrollProgress, 1);
+                        const newLeft = -300 + (imageProgress * 150);
+                        const newOpacity = imageProgress;
+                        leftImage.style.left = newLeft + 'px';
+                        leftImage.style.opacity = newOpacity;
+                    } else if (scrollProgress > 1) {
+                        leftImage.style.left = '-150px';
+                        leftImage.style.opacity = '1';
                     } else {
-                        releaseScroll();
-                    }
-                } else {
-                    // Swiping right -> previous slide
-                    if (currentIndex > 0) {
-                        prevSlide();
+                        leftImage.style.left = '-300px';
+                        leftImage.style.opacity = '0';
                     }
                 }
-                touchStartX = e.touches[0].clientX;
-            }, { passive: false });
 
-            // Keyboard navigation
-            window.addEventListener('keydown', function (e) {
-                if (!isPinned) return;
-                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    if (currentIndex < totalSections - 1) {
-                        nextSlide();
+                // Animate partners-left image based on scroll position
+                const partnersLeftImg = document.querySelector('.partners-left img');
+                if (partnersLeftImg) {
+                    const slideWidth = window.innerWidth;
+                    const scrollProgress = currentX / slideWidth;
+                    // Image moves from -300px to 0 as scroll goes from 1 to 2 (slide 2 to slide 3)
+                    if (scrollProgress >= 1 && scrollProgress <= 2) {
+                        const imageProgress = Math.min(scrollProgress - 1, 1);
+                        const newLeft = -300 + (imageProgress * 300);
+                        const newOpacity = imageProgress;
+                        partnersLeftImg.style.left = newLeft + 'px';
+                        partnersLeftImg.style.opacity = newOpacity;
+                    } else if (scrollProgress > 2) {
+                        partnersLeftImg.style.left = '0';
+                        partnersLeftImg.style.opacity = '1';
                     } else {
-                        releaseScroll();
-                    }
-                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    if (currentIndex > 0) {
-                        prevSlide();
+                        partnersLeftImg.style.left = '-300px';
+                        partnersLeftImg.style.opacity = '0';
                     }
                 }
+
+                // Animate inspired-left image based on scroll position
+                const inspiredLeftImg = document.querySelector('.inspired-left img');
+                if (inspiredLeftImg) {
+                    const slideWidth = window.innerWidth;
+                    const scrollProgress = currentX / slideWidth;
+                    // Image moves from -300px to 0 as scroll goes from 2 to 3 (slide 3 to slide 4)
+                    if (scrollProgress >= 2 && scrollProgress <= 3) {
+                        const imageProgress = Math.min(scrollProgress - 2, 1);
+                        const newLeft = -300 + (imageProgress * 300);
+                        const newOpacity = imageProgress;
+                        inspiredLeftImg.style.left = newLeft + 'px';
+                        inspiredLeftImg.style.opacity = newOpacity;
+                    } else if (scrollProgress > 3) {
+                        inspiredLeftImg.style.left = '0';
+                        inspiredLeftImg.style.opacity = '1';
+                    } else {
+                        inspiredLeftImg.style.left = '-300px';
+                        inspiredLeftImg.style.opacity = '0';
+                    }
+                }
+            };
+
+            const syncScrollPosition = (snap = false) => {
+                calculateSizes();
+                readTargetFromScroll();
+                if (snap) {
+                    currentX = targetX;
+                    applyVisualTransforms();
+                }
+            };
+
+            calculateSizes();
+            syncScrollPosition(true);
+
+            if (container && typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(() => syncScrollPosition(true)).observe(container);
+            }
+
+            window.addEventListener('load', () => syncScrollPosition(true));
+
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => syncScrollPosition(true), 150);
             });
+
+            window.addEventListener('pageshow', () => {
+                requestAnimationFrame(() => syncScrollPosition(true));
+            });
+
+            const updateScrollLerp = () => {
+                if (isDesktopTimeline() && container) {
+                    currentX += (targetX - currentX) * easeFactor;
+                    if (Math.abs(targetX - currentX) < 0.05) currentX = targetX;
+                    applyVisualTransforms();
+                } else {
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    if (docHeight > 0 && progressBarFill) {
+                        progressBarFill.style.width = `${(scrollTop / docHeight) * 100}%`;
+                    }
+                }
+                requestAnimationFrame(updateScrollLerp);
+            };
+            requestAnimationFrame(updateScrollLerp);
+
+            window.addEventListener('scroll', readTargetFromScroll);
+
+            // Block horizontal wheel from scrolling the page sideways
+            window.addEventListener('wheel', (e) => {
+                if (isDesktopTimeline() && e.deltaX !== 0) e.preventDefault();
+            }, { passive: false });
+
+            // Navigation arrows: scroll one viewport-width worth of horizontal travel
+            const scrollToTargetX = (newTargetX) => {
+                if (!scrollPinTrack) return;
+                const clamped = Math.max(0, Math.min(newTargetX, maxTranslate));
+                window.scrollTo({ top: scrollPinTrack.offsetTop + clamped, behavior: 'smooth' });
+            };
+
+            if (btnRight && btnLeft) {
+                btnRight.addEventListener('click', () => scrollToTargetX(targetX + window.innerWidth));
+                btnLeft.addEventListener('click', () => scrollToTargetX(targetX - window.innerWidth));
+            }
+
+            // About nav link jumps to the About slide (slide index 1)
+            const aboutLink = document.getElementById('aboutLink');
+            if (aboutLink) {
+                aboutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    scrollToTargetX(window.innerWidth);
+                });
+            }
         });
     </script>
 </body>
