@@ -450,15 +450,30 @@
     </style>
     <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  .hero-section {
+  
+  /* Timeline Section Base Styles */
+  .timeline-section.hero-section {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.05)),
+        url("images/homehersection.png") center/cover no-repeat;
+  }
+  
+  .timeline-section.about-section .hero-section {
     background: #8A3C22;
-    min-height: 777px;
+    height: 100vh;
     display: flex;
     flex-direction: column;
     position: relative;
     overflow: hidden;
     width: 100%;
     max-width: none;
+  }
+  
+  .timeline-section.partners-section .partners-section {
+    min-height: 100vh;
+  }
+  
+  .timeline-section.inspired-section .inspired-section {
+    min-height: 100vh;
   }
   /* Left chair bg */
   .bg-left {
@@ -566,7 +581,7 @@ height: 656;
   /* ===== SLIDE 3: OUR PARTNERS ===== */
   .partners-section {
     background: #8A3C22;
-    min-height: 777px;
+    min-height: 100vh;
     display: flex;
     width: 100%;
     max-width: none;
@@ -576,7 +591,7 @@ height: 656;
   .partners-left {
     width: 38%;
     flex-shrink: 0;
-    height: 777px;
+    height: 100vh;
     overflow: hidden;
   }
   .partners-left img {
@@ -684,7 +699,12 @@ height: 656;
       display: none;
     }
     .right-image {
-      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      bottom: auto;
+      margin: 0 auto 20px;
     }
     .hero-content {
       padding: 20px;
@@ -739,7 +759,7 @@ height: 656;
   /* ===== SLIDE 4: GET INSPIRED ===== */
   .inspired-section {
     background: #8A3C22;
-    min-height: 777px;
+    min-height: 100vh;
     display: flex;
     width: 100%;
     max-width: none;
@@ -749,7 +769,7 @@ height: 656;
   .inspired-left {
     width: 57%;
     flex-shrink: 0;
-    height: 777px;
+    height: 100vh;
     overflow: hidden;
   }
   .inspired-left img {
@@ -814,12 +834,22 @@ height: 656;
   }
 
   /* ===== SCROLL-HIJACK PINNING ===== */
-  #swiperPinSpacer {
+  .home-scroll-wrapper {
     position: relative;
+    width: 100%;
     height: 100vh;
+    overflow: hidden;
   }
 
-  #swiperRoot.is-pinned {
+  .navbar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  .scroll-pin-track {
     position: fixed;
     top: 0;
     left: 0;
@@ -827,16 +857,93 @@ height: 656;
     height: 100vh;
   }
 
-  #swiperRoot.is-released {
+  .timeline-container {
+    display: flex;
+    width: 400vw;
+    height: 100vh;
+    transition: none;
+  }
+
+  .timeline-section {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
     position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-pin-track.is-pinned {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 100;
+  }
+
+  .scroll-pin-track.is-released {
+    position: relative;
+  }
+
+  /* Navigation Controls */
+  .navigation-controls {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    gap: 16px;
+    z-index: 200;
+  }
+
+  .nav-control-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: #1d1d1d;
+  }
+
+  .nav-control-btn:hover {
+    background: #fff;
+    transform: scale(1.1);
+  }
+
+  .nav-control-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* Progress Bar */
+  .progress-bar-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 200;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: #8A3C22;
+    width: 0%;
+    transition: width 0.3s ease;
   }
 </style>
 </head>
 
 <body>
-    <!-- ============ HERO (scroll-hijacked slider) ============ -->
-    <div id="swiperPinSpacer">
-    <div class="swiper mySwiper" id="swiperRoot">
+    <!-- ============ HERO (horizontal scroll-hijacked timeline) ============ -->
+    <div class="home-scroll-wrapper" id="homeScrollWrapper">
+        <!-- Fixed Navbar -->
         <div class="navbar-wrapper">
             <nav class="hero-nav navbar navbar-expand-lg">
                 <div class="container-fluid p-0" >
@@ -864,117 +971,129 @@ height: 656;
             </nav>
         </div>
 
-        <div class="swiper-wrapper">
-            <!-- Slide 1: Hero Section with Navbar -->
-            <div class="swiper-slide">
-                <section class="hero"></section>
-            </div>
+        <div class="scroll-pin-track" id="scrollPinTrack">
+            <!-- Main Horizontal Timeline Track Container -->
+            <main class="timeline-container" id="timelineContainer">
+                
+                <!-- SLIDE 1: HERO SECTION -->
+                <section class="timeline-section hero-section">
+                </section>
 
-            <!-- Slide 2: Hero Section with Content -->
-            <div class="swiper-slide">
-                <div class="hero-section">
-                    <!-- Left Image -->
-                    <img src="images/herosection-images/image 5.png" alt="Left Image" class="left-image" />
+                <!-- SLIDE 2: ABOUT US -->
+                <section class="timeline-section about-section">
+                    <div class="hero-section">
+                        <!-- Left Image -->
+                        <img src="images/herosection-images/image 5.png" alt="Left Image" class="left-image" />
 
-                    <!-- Right Image -->
-                    <img src="images/herosection-images/image 27.png" alt="Right Image" class="right-image" />
+                        <!-- Right Image -->
+                        <img src="images/herosection-images/image 27.png" alt="Right Image" class="right-image" />
 
-                    <!-- Content -->
-                    <div class="hero-content">
-                        <div>
-                            <h1>About Us</h1>
-                            <p>For over 28 years, The Total Office has been at the forefront of crafting dynamic and effective workplace and commercial solutions.</p>
-                            <p>Our longevity is not just a number, it represents decades of accumulated knowledge, refined expertise and a deep understanding of the evolving needs of a modern business.</p>
-                            <p>We understand that spaces are not static, but a dynamic ecosystem that requires constant adaptation.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 3: Our Partners -->
-            <div class="swiper-slide">
-                <div class="partners-section">
-                    <div class="partners-left">
-                        <img src="images/herosection-images/image 27 (1).png" alt="Furniture and lifestyle" />
-                        <img src="" alt="Partner image" />
-                    </div>
-                    <div class="partners-right">
-                        <div class="partners-shapes">
-                          <img src="images/herosection-images/image-removebg-preview-4 1.png" alt="Shape image" class="shape-img" />
-                        </div>
-
-                        <h2 class="partners-heading">Our Partners</h2>
-
-                        <div class="partners-grid">
-                            <div class="partners-col">
-                                <h4>Furniture</h4>
-                                <a href="#">Wilkhan</a>
-                                <a href="#">Viccarbe</a>
-                                <a href="#">Inclass</a>
-                                <a href="#">Quinti</a>
-                                <a href="#">Kendo</a>
-                                <a href="#">Teknion</a>
-                                <a href="#">Artifort</a>
-                                <a href="#">Ditre Italia</a>
-                            </div>
-                            <div class="partners-col">
-                                <span style="visibility:hidden; height:0; margin:0; line-height:0;">&nbsp;</span>
-                                <a href="#">Brunner</a>
-                                <a href="#">Arper</a>
-                                <a href="#">Pedrali</a>
-                                <a href="#">Norr 11</a>
-                                <a href="#">mdd</a>
-                                <a href="#">Patra</a>
-                                <a href="#">B&amp;T</a>
-                                <a href="#">True</a>
-                            </div>
-                            <div class="partners-col">
-                                <span style="visibility:hidden; height:0; margin:0; line-height:0;">&nbsp;</span>
-                                <a href="#">Andreu World</a>
-                                <a href="#">Artifort</a>
-                                <a href="#">Wendelbo</a>
-                                <a href="#">Humanscale</a>
-                            </div>
-                            <div class="partners-col">
-                                <h4>Acoustics &amp; More</h4>
-                                <a href="#">Impact Acoustics</a>
-                                <a href="#">Baux</a>
-                                <a href="#">Mute</a>
-                                <a href="#">Hush Office</a>
-                                <a href="#">molo</a>
-                                <a href="#">Framery</a>
-                                <a href="#">Style Green</a>
-                                <a href="#">Escreo</a>
+                        <!-- Content -->
+                        <div class="hero-content">
+                            <div>
+                                <h1>About Us</h1>
+                                <p>For over 28 years, The Total Office has been at the forefront of crafting dynamic and effective workplace and commercial solutions.</p>
+                                <p>Our longevity is not just a number, it represents decades of accumulated knowledge, refined expertise and a deep understanding of the evolving needs of a modern business.</p>
+                                <p>We understand that spaces are not static, but a dynamic ecosystem that requires constant adaptation.</p>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <!-- Slide 4: Get Inspired -->
-            <div class="swiper-slide">
-                <div class="inspired-section">
-                    <div class="inspired-left">
-                        <img src="images/herosection-images/image 29.png" alt="Mood board inspiration" />
+                <!-- SLIDE 3: OUR PARTNERS -->
+                <section class="timeline-section partners-section">
+                    <div class="partners-section">
+                        <div class="partners-left">
+                            <img src="images/herosection-images/image 27 (1).png" alt="Furniture and lifestyle" />
+                        </div>
+                        <div class="partners-right">
+                            <div class="partners-shapes">
+                              <img src="images/herosection-images/image-removebg-preview-4 1.png" alt="Shape image" class="shape-img" />
+                            </div>
+
+                            <h2 class="partners-heading">Our Partners</h2>
+
+                            <div class="partners-grid">
+                                <div class="partners-col">
+                                    <h4>Furniture</h4>
+                                    <a href="#">Wilkhan</a>
+                                    <a href="#">Viccarbe</a>
+                                    <a href="#">Inclass</a>
+                                    <a href="#">Quinti</a>
+                                    <a href="#">Kendo</a>
+                                    <a href="#">Teknion</a>
+                                    <a href="#">Artifort</a>
+                                    <a href="#">Ditre Italia</a>
+                                </div>
+                                <div class="partners-col">
+                                    <span style="visibility:hidden; height:0; margin:0; line-height:0;">&nbsp;</span>
+                                    <a href="#">Brunner</a>
+                                    <a href="#">Arper</a>
+                                    <a href="#">Pedrali</a>
+                                    <a href="#">Norr 11</a>
+                                    <a href="#">mdd</a>
+                                    <a href="#">Patra</a>
+                                    <a href="#">B&amp;T</a>
+                                    <a href="#">True</a>
+                                </div>
+                                <div class="partners-col">
+                                    <span style="visibility:hidden; height:0; margin:0; line-height:0;">&nbsp;</span>
+                                    <a href="#">Andreu World</a>
+                                    <a href="#">Artifort</a>
+                                    <a href="#">Wendelbo</a>
+                                    <a href="#">Humanscale</a>
+                                </div>
+                                <div class="partners-col">
+                                    <h4>Acoustics &amp; More</h4>
+                                    <a href="#">Impact Acoustics</a>
+                                    <a href="#">Baux</a>
+                                    <a href="#">Mute</a>
+                                    <a href="#">Hush Office</a>
+                                    <a href="#">molo</a>
+                                    <a href="#">Framery</a>
+                                    <a href="#">Style Green</a>
+                                    <a href="#">Escreo</a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="inspired-right">
-                        <h2>Get Inspired</h2>
-                        <p>Get inspired by our mood boards; explore any color you like, discover new combinations, and see how different tones come together to shape a mood, style, or idea.</p>
-                        <a href="#" class="explore-link">Explore More</a>
+                </section>
+
+                <!-- SLIDE 4: GET INSPIRED -->
+                <section class="timeline-section inspired-section">
+                    <div class="inspired-section">
+                        <div class="inspired-left">
+                            <img src="images/herosection-images/image 29.png" alt="Mood board inspiration" />
+                        </div>
+                        <div class="inspired-right">
+                            <h2>Get Inspired</h2>
+                            <p>Get inspired by our mood boards; explore any color you like, discover new combinations, and see how different tones come together to shape a mood, style, or idea.</p>
+                            <a href="#" class="explore-link">Explore More</a>
+                        </div>
                     </div>
-                </div>
-            </div>
+                </section>
+
+            </main>
         </div>
 
-        <!-- Swiper Navigation Controls (moved outside swiper-wrapper) -->
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-
-        <!-- Swiper Progress Bar (moved outside swiper-wrapper) -->
-        <div class="swiper-progress">
-            <div class="swiper-progress-bar" id="swiperProgressBar"></div>
+        <!-- Sticky Left & Right Navigation Arrows -->
+        <div class="navigation-controls">
+            <button id="navBtnLeft" class="nav-control-btn left" aria-label="Scroll left">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button id="navBtnRight" class="nav-control-btn right" aria-label="Scroll right">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
         </div>
-    </div>
+
+        <!-- Custom subtle progress indicator -->
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
     </div>
     <!-- ============ SEARCH SECTION ============ -->
     <section class="search-section">
@@ -1049,8 +1168,6 @@ height: 656;
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <script>
         // Simple search interaction
@@ -1076,191 +1193,156 @@ height: 656;
                 }
             });
 
-            // Initialize Swiper
-            const swiper = new Swiper(".mySwiper", {
-                loop: false,
-                allowTouchMove: false,
-                speed: 600,
-                on: {
-                    slideChange: function() {
-                        updateSwiperProgress();
-                        updateButtonVisibility();
-                    }
-                }
-            });
+            // Horizontal Scroll Timeline Logic
+            let scrollProgress = 0;
+            const totalSections = 4;
+            const timelineContainer = document.getElementById('timelineContainer');
+            const scrollPinTrack = document.getElementById('scrollPinTrack');
+            const homeScrollWrapper = document.getElementById('homeScrollWrapper');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const navBtnLeft = document.getElementById('navBtnLeft');
+            const navBtnRight = document.getElementById('navBtnRight');
+            let isPinned = true;
+            let accumulatedScroll = 0;
 
-            const totalSlides = swiper.slides.length;
-            const swiperRoot = document.getElementById('swiperRoot');
-            const swiperSpacer = document.getElementById('swiperPinSpacer');
-            const navbarWrapper = document.querySelector('.navbar-wrapper');
-
-            // Manual navigation button handlers
-            document.querySelector('.swiper-button-next').addEventListener('click', function() {
-                if (swiper.activeIndex < totalSlides - 1) {
-                    swiper.slideNext();
-                }
-            });
-
-            document.querySelector('.swiper-button-prev').addEventListener('click', function() {
-                if (swiper.activeIndex > 0) {
-                    swiper.slidePrev();
-                }
-            });
-
-            // Update progress bar
-            function updateSwiperProgress() {
-                const progressBar = document.getElementById('swiperProgressBar');
-                const currentIndex = swiper.activeIndex % totalSlides;
-                const progress = ((currentIndex + 1) / totalSlides) * 100;
-                progressBar.style.width = progress + '%';
+            function updateTimeline() {
+                const translateX = -scrollProgress * 100;
+                timelineContainer.style.transform = `translateX(${translateX}vw)`;
+                
+                // Update progress bar
+                const progress = (scrollProgress / (totalSections - 1)) * 100;
+                progressBarFill.style.width = progress + '%';
+                
+                // Update button states
+                navBtnLeft.disabled = scrollProgress <= 0;
+                navBtnRight.disabled = scrollProgress >= totalSections - 1;
             }
 
-            // Update button visibility (handles BOTH next and prev)
-            function updateButtonVisibility() {
-                const nextBtn = document.querySelector('.swiper-button-next');
-                const prevBtn = document.querySelector('.swiper-button-prev');
-                const currentIndex = swiper.activeIndex;
-
-                nextBtn.style.display = (currentIndex === totalSlides - 1) ? 'none' : 'flex';
-                prevBtn.style.display = (currentIndex === 0) ? 'none' : 'flex';
+            function goToSlide(index) {
+                scrollProgress = Math.max(0, Math.min(index, totalSections - 1));
+                accumulatedScroll = scrollProgress * 100;
+                updateTimeline();
             }
 
-            // Initialize progress and button visibility on load
-            updateSwiperProgress();
-            updateButtonVisibility();
+            function nextSlide() {
+                goToSlide(Math.floor(scrollProgress) + 1);
+            }
 
-            // About link click event to go to slide 2
+            function prevSlide() {
+                goToSlide(Math.floor(scrollProgress) - 1);
+            }
+
+            // Navigation button handlers
+            navBtnLeft.addEventListener('click', prevSlide);
+            navBtnRight.addEventListener('click', nextSlide);
+
+            // About link click event
             document.getElementById('aboutLink').addEventListener('click', function(e) {
                 e.preventDefault();
-                pinSlider();
-                window.scrollTo(0, 0);
-                swiper.slideTo(1);
-                updateButtonVisibility();
+                goToSlide(1);
             });
 
-            // Click on first slide to go to slide 2
-            document.querySelector('.swiper-slide:nth-child(1)').addEventListener('click', function() {
-                swiper.slideTo(1);
-                updateButtonVisibility();
-            });
-
-            /* =========================================================
-               SCROLL-HIJACK: while inside the slider zone, mouse wheel
-               moves between slides instead of scrolling the page. Once
-               the last slide is reached, scrolling down releases the
-               page to scroll normally past the slider (and vice versa
-               when scrolling back up into the slider zone).
-               ========================================================= */
-            let isPinned = true;       // true while the slider intercepts scroll
-            let isAnimating = false;   // debounce while a slide transition runs
-
+            // Scroll-hijacking logic
             function pinSlider() {
                 isPinned = true;
-                swiperRoot.classList.add('is-pinned');
-                swiperRoot.classList.remove('is-released');
-                navbarWrapper.classList.remove('is-fixed');
+                scrollPinTrack.classList.add('is-pinned');
+                scrollPinTrack.classList.remove('is-released');
                 document.body.style.overflow = 'hidden';
+                accumulatedScroll = scrollProgress * 100;
             }
 
             function releaseScroll() {
                 isPinned = false;
-                swiperRoot.classList.remove('is-pinned');
-                swiperRoot.classList.add('is-released');
+                scrollPinTrack.classList.remove('is-pinned');
+                scrollPinTrack.classList.add('is-released');
                 document.body.style.overflow = '';
-                navbarWrapper.classList.add('is-fixed');
-                // Nudge the page down by a few px so the next natural wheel
-                // tick continues scrolling the search section instead of
-                // landing exactly on the boundary.
-                window.scrollTo(0, swiperSpacer.offsetHeight + 2);
+                // Scroll to search section
+                const searchSection = document.querySelector('.search-section');
+                if (searchSection) {
+                    searchSection.scrollIntoView({ behavior: 'smooth' });
+                }
             }
 
-            // Start pinned at the top of the page
+            // Start pinned
             pinSlider();
+            updateTimeline();
 
+            // Wheel event for scroll-hijacking with smooth scroll-linked animation
             window.addEventListener('wheel', function (e) {
-                // --- Released state: normal page scrolling ---
                 if (!isPinned) {
-                    // Scrolling up and already back at the very top edge:
-                    // re-pin the slider and go to the last slide (slide 4)
-                    if (e.deltaY < 0 && window.scrollY <= swiperSpacer.offsetHeight) {
+                    // Released state: check if scrolling back up to top
+                    if (e.deltaY < 0 && window.scrollY <= 100) {
                         e.preventDefault();
                         pinSlider();
-                        if (!isAnimating) {
-                            isAnimating = true;
-                            swiper.slideTo(totalSlides - 1);
-                            setTimeout(() => { isAnimating = false; }, 650);
-                        }
+                        goToSlide(totalSections - 1);
                     }
-                    return; // otherwise let the browser scroll normally
+                    return;
                 }
 
-                // --- Pinned state: hijack the wheel to drive the slider ---
+                // Pinned state: hijack scroll and link to slide position
                 e.preventDefault();
-                if (isAnimating) return;
+                
+                // Calculate scroll sensitivity
+                const scrollSensitivity =1;
+                accumulatedScroll += e.deltaY * scrollSensitivity;
+                
+                // Convert to progress (0 to totalSections - 1)
+                scrollProgress = Math.max(0, Math.min(accumulatedScroll / 100, totalSections - 1));
+                
+                updateTimeline();
 
-                if (e.deltaY > 0) {
-                    // Scrolling down
-                    if (swiper.activeIndex < totalSlides - 1) {
-                        isAnimating = true;
-                        swiper.slideNext();
-                        setTimeout(() => { isAnimating = false; }, 650);
-                    } else {
-                        // Already on last slide: hand off to normal page scroll
-                        releaseScroll();
-                    }
-                } else if (e.deltaY < 0) {
-                    // Scrolling up
-                    if (swiper.activeIndex > 0) {
-                        isAnimating = true;
-                        swiper.slidePrev();
-                        setTimeout(() => { isAnimating = false; }, 650);
-                    }
-                    // Already on first slide and pinned: nothing above, stay put
+                // Check if we should release - only release if fully at last slide and still scrolling
+                if (scrollProgress >= totalSections - 0.95 && e.deltaY > 0) {
+                    releaseScroll();
                 }
             }, { passive: false });
 
-            // Touch support (basic swipe up/down while pinned)
-            let touchStartY = null;
+            // Touch support
+            let touchStartX = null;
             window.addEventListener('touchstart', function (e) {
-                touchStartY = e.touches[0].clientY;
+                touchStartX = e.touches[0].clientX;
             }, { passive: true });
 
             window.addEventListener('touchmove', function (e) {
-                if (!isPinned || touchStartY === null) return;
-                const deltaY = touchStartY - e.touches[0].clientY;
-                if (Math.abs(deltaY) < 40) return; // ignore tiny moves
+                if (!isPinned || touchStartX === null) return;
+                const deltaX = touchStartX - e.touches[0].clientX;
+                if (Math.abs(deltaX) < 50) return;
                 e.preventDefault();
                 if (isAnimating) return;
 
-                if (deltaY > 0) {
-                    // swiping up -> next slide
-                    if (swiper.activeIndex < totalSlides - 1) {
-                        isAnimating = true;
-                        swiper.slideNext();
-                        setTimeout(() => { isAnimating = false; }, 650);
+                if (deltaX > 0) {
+                    // Swiping left -> next slide
+                    if (currentIndex < totalSections - 1) {
+                        nextSlide();
                     } else {
                         releaseScroll();
                     }
                 } else {
-                    // swiping down -> previous slide
-                    if (swiper.activeIndex > 0) {
-                        isAnimating = true;
-                        swiper.slidePrev();
-                        setTimeout(() => { isAnimating = false; }, 650);
+                    // Swiping right -> previous slide
+                    if (currentIndex > 0) {
+                        prevSlide();
                     }
                 }
-                touchStartY = e.touches[0].clientY;
+                touchStartX = e.touches[0].clientX;
             }, { passive: false });
 
-            // Keep navbar fixed-state in sync if user manually scrolls (e.g. via scrollbar drag)
-            window.addEventListener('scroll', function () {
-                if (isPinned) return;
-                if (window.scrollY > 4) {
-                    navbarWrapper.classList.add('is-fixed');
-                } else {
-                    navbarWrapper.classList.remove('is-fixed');
+            // Keyboard navigation
+            window.addEventListener('keydown', function (e) {
+                if (!isPinned) return;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (currentIndex < totalSections - 1) {
+                        nextSlide();
+                    } else {
+                        releaseScroll();
+                    }
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (currentIndex > 0) {
+                        prevSlide();
+                    }
                 }
-            }, { passive: true });
+            });
         });
     </script>
 </body>
